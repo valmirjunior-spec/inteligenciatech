@@ -3,445 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InteligenciaTech | Consultoria Linx & Soluções em TI</title>
-  
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VSENNE1HB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-0VSENNE1HB');
-  </script>
-
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Consultoria especializada em sistemas Linx e soluções completas de TI: Suporte, Infraestrutura de Redes, Cloud, LGPD e Sistemas Empresariais.">
-  <meta name="keywords" content="Consultoria Linx, Suporte TI, Infraestrutura de rede, Microsoft 365, Linx Degust, Linx Microvix, Suporte Técnico">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="InteligenciaTech: consultoria em tecnologia, implantação de ERP, Linx Microvix, TOTVS, treinamento de equipes e melhoria de processos empresariais.">
+  <meta name="keywords" content="consultoria de tecnologia, Linx Microvix, TOTVS, implantação ERP, treinamento ERP, gestão de estoque">
+  <meta property="og:title" content="InteligenciaTech | Tecnologia que impulsiona negócios">
+  <meta property="og:description" content="Consultoria, implantação de sistemas e treinamento para empresas.">
+  <meta property="og:type" content="website">
+  <title>InteligenciaTech | Consultoria e Soluções em Tecnologia</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
+    :root {
+      --bg: #071426;
+      --bg-soft: #0b1d34;
+      --panel: #102640;
+      --text: #f4f8ff;
+      --muted: #a9bad0;
+      --blue: #39a8ff;
+      --cyan: #54e0e8;
+      --line: rgba(190, 215, 245, .15);
+      --max: 1160px;
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: #07131f;
-      color: #fff;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
       line-height: 1.6;
     }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 10%;
-      background: #081726;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7,20,38,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-
-    /* Espaço para a Logo */
-    .logo-container {
-      display: flex;
-      align-items: center;
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.5px; font-size: 1.12rem; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      color: #041326; font-weight: 900; background: linear-gradient(135deg,var(--cyan),var(--blue));
+      box-shadow: 0 7px 25px rgba(57,168,255,.25);
     }
-
-    .logo-img {
-      max-height: 50px;
-      width: auto;
+    .brand span:last-child { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .93rem; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 10px; padding: 12px 18px;
+      font-weight: 750; font-size: .94rem; transition: .2s ease; cursor: pointer;
     }
-
-    .logo-texto {
-      font-size: 28px;
-      font-weight: 700;
-      color: #19d3ff;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: white;
-      margin-left: 25px;
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: #19d3ff;
-    }
-
-    .email-topo {
-      color: #19d3ff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid #19d3ff;
-      padding: 8px 15px;
-      border-radius: 5px;
-      margin-left: 25px;
-      transition: 0.3s;
-    }
-
-    .email-topo:hover {
-      background: #19d3ff;
-      color: #000;
-    }
-
+    .btn-primary { color: #031326; background: linear-gradient(110deg,var(--cyan),var(--blue)); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(57,168,255,.23); }
+    .btn-outline { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-outline:hover { border-color: var(--blue); }
     .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 90px 10%;
-      gap: 50px;
-      flex-wrap: wrap;
+      position: relative; overflow: hidden; padding: 104px 0 92px;
+      background:
+        radial-gradient(ellipse at 80% 25%, rgba(33,135,222,.22), transparent 38%),
+        radial-gradient(ellipse at 15% 80%, rgba(37,199,207,.10), transparent 35%),
+        var(--bg);
     }
-
-    .hero div {
-      flex: 1;
-      min-width: 300px;
+    .hero:after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+      background-size: 48px 48px; mask-image: linear-gradient(to bottom,black,transparent 90%);
     }
-
-    .hero h1 {
-      font-size: 50px;
-      line-height: 1.2;
-      margin-bottom: 20px;
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 58px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 18px 0; max-width: 760px; font-size: clamp(2.5rem,5.5vw,4.65rem); line-height: 1.06; letter-spacing: -2.5px; }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.13rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 24px; color: #8fa5bf; font-size: .85rem; }
+    .visual-card {
+      min-height: 370px; border: 1px solid rgba(121,190,244,.24); border-radius: 24px; padding: 28px;
+      background: linear-gradient(145deg,rgba(21,57,89,.88),rgba(9,27,48,.86));
+      box-shadow: 0 25px 80px rgba(0,0,0,.28); position: relative; overflow: hidden;
     }
-
-    .hero span {
-      color: #19d3ff;
-    }
-
-    .hero p {
-      font-size: 19px;
-      color: #d5d5d5;
-      line-height: 1.7;
-    }
-
-    .botao {
-      display: inline-block;
-      margin-top: 35px;
-      background: #19d3ff;
-      padding: 18px 35px;
-      border-radius: 8px;
-      color: #000;
-      font-weight: bold;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .botao:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 15px rgba(25, 211, 255, 0.4);
-    }
-
+    .visual-card:before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; right: -70px; top: -85px; background: rgba(57,168,255,.18); filter: blur(5px); }
+    .visual-label { position: relative; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: 1.5px; }
+    .visual-title { position: relative; margin: 18px 0 24px; font-size: 1.65rem; line-height: 1.2; max-width: 310px; }
+    .visual-list { position: relative; display: grid; gap: 12px; }
+    .visual-item { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.035); }
+    .check { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--cyan); background: rgba(84,224,232,.12); font-weight: 900; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 700px; margin-bottom: 38px; }
+    .section-head h2 { margin: 10px 0 12px; font-size: clamp(2rem,4vw,3rem); letter-spacing: -1.2px; line-height: 1.12; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .services { background: #091a2d; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
     .card {
-      background: #0d2033;
-      padding: 40px;
-      border-radius: 15px;
-      max-width: 420px;
-      flex: 1;
+      padding: 25px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(155deg,rgba(18,48,76,.8),rgba(11,29,50,.8));
     }
-
-    .card h2 {
-      margin-bottom: 20px;
-      color: #19d3ff;
-      font-size: 24px;
+    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: var(--cyan); background: rgba(84,224,232,.1); font-size: 1.35rem; }
+    .card h3 { margin: 18px 0 8px; font-size: 1.13rem; }
+    .card p { color: var(--muted); font-size: .94rem; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 58px; align-items: center; }
+    .about-panel { padding: 32px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(145deg,#102c49,#0b1d32); }
+    .about-panel .big { color: var(--cyan); font-size: 2.4rem; font-weight: 850; letter-spacing: -1px; }
+    .about-panel p { color: var(--muted); margin-bottom: 0; }
+    .about-copy h2 { font-size: clamp(2rem,4vw,2.8rem); line-height: 1.12; letter-spacing: -1px; margin: 12px 0 18px; }
+    .about-copy p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .chip { border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px; color: #c9d8e9; font-size: .82rem; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .step { border-top: 2px solid var(--blue); padding: 22px 20px; background: rgba(255,255,255,.025); border-radius: 0 0 14px 14px; }
+    .step-number { color: var(--cyan); font-size: .8rem; font-weight: 850; letter-spacing: 1px; }
+    .step h3 { margin: 10px 0 7px; }
+    .step p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .cta { padding: 68px 0; background: linear-gradient(110deg,#0d3454,#0b263f 65%,#0c3c52); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta h2 { margin: 0 0 8px; font-size: clamp(1.8rem,3.5vw,2.6rem); line-height: 1.15; }
+    .cta p { margin: 0; color: #c1d2e3; }
+    footer { padding: 30px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--cyan); }
+    .mobile-menu { display: none; }
+    @media (max-width: 850px) {
+      .hero-grid,.about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .visual-card { min-height: auto; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 14px; }
     }
-
-    .card ul {
-      list-style: none;
-    }
-
-    .card li {
-      margin-bottom: 12px;
-      color: #d5d5d5;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Seção de Ecossistema Linx */
-    .sistemas-linx {
-      background: #0a1b2c;
-      padding: 40px 10%;
-      text-align: center;
-    }
-
-    .sistemas-linx p {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #19d3ff;
-      margin-bottom: 20px;
-    }
-
-    .sistemas-grid {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .sistemas-grid span {
-      font-weight: 600;
-      font-size: 16px;
-      color: #fff;
-      background: rgba(25, 211, 255, 0.1);
-      border: 1px solid rgba(25, 211, 255, 0.2);
-      padding: 8px 20px;
-      border-radius: 20px;
-    }
-
-    /* Grid União de Serviços */
-    .servicos {
-      padding: 80px 10%;
-    }
-
-    .servicos h2 {
-      text-align: center;
-      font-size: 42px;
-      margin-bottom: 60px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-    }
-
-    .box {
-      background: #10263b;
-      padding: 30px;
-      border-radius: 15px;
-      border: 1px solid transparent;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-
-    .box:hover {
-      transform: translateY(-5px);
-      border-color: #19d3ff;
-    }
-
-    .box h3 {
-      margin-bottom: 15px;
-      color: #19d3ff;
-      font-size: 20px;
-    }
-
-    .box ul {
-      list-style: none;
-      padding-left: 5px;
-    }
-
-    .box li {
-      font-size: 14px;
-      color: #d5d5d5;
-      margin-bottom: 6px;
-      position: relative;
-      padding-left: 15px;
-    }
-
-    .box li::before {
-      content: "•";
-      color: #19d3ff;
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-    }
-
-    footer {
-      padding: 40px;
-      text-align: center;
-      background: #081726;
-      margin-top: 70px;
-      line-height: 28px;
-    }
-
-    footer a {
-      color: #19d3ff;
-      text-decoration: none;
-    }
-
-    @media (max-width: 992px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-      }
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-      }
-      nav a, .email-topo {
-        margin-left: 0;
-      }
-      .hero h1 {
-        font-size: 36px;
-      }
+    @media (max-width: 620px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .nav .btn { padding: 10px 12px; font-size: .82rem; }
+      .hero { padding: 76px 0 65px; }
+      h1 { letter-spacing: -1.5px; }
+      section { padding: 66px 0; }
+      .cards,.steps { grid-template-columns: 1fr; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .about-panel { padding: 25px; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="logo-container">
-      <!-- <img src="logo.png" alt="InteligenciaTech" class="logo-img"> -->
-      <a href="#" class="logo-texto">InteligenciaTech</a>
+  <!--
+    ANTES DE PUBLICAR:
+    1) Troque 5511999999999 pelo número de WhatsApp da empresa, com DDI e DDD.
+    2) Revise o nome, serviços e textos para refletirem exatamente sua oferta.
+    3) Publique este arquivo como index.html na raiz do site.
+  -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="InteligenciaTech - início">
+        <span class="brand-mark">IT</span>
+        <span>Inteligencia<span>Tech</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#servicos">Soluções</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#metodo">Como trabalhamos</a>
+      </nav>
+      <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Fale conosco <span aria-hidden="true">↗</span></a>
     </div>
-    <nav>
-      <a href="#">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#sobre">Diferenciais</a>
-      <a class="email-topo" href="mailto:contato@inteligenciatech.com.br">✉ contato@inteligenciatech.com.br</a>
-    </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div>
-        <h1>Consultoria <span>Linx</span> & Soluções Completas de TI</h1>
-        <p>
-          Minimizamos falhas e otimizamos a operação do seu negócio. Especialistas em sustentação de sistemas Linx, infraestrutura de rede, segurança e Help Desk corporativo.
-        </p>
-        <a class="botao" href="https://wa.me/5511951520236" target="_blank" rel="noopener noreferrer">
-          Solicitar Orçamento
-        </a>
-      </div>
-
-      <section class="card" id="sobre">
-        <h2>Por que nos escolher?</h2>
-        <ul>
-          <li><span>✔</span> Especialistas no ecossistema Linx</li>
-          <li><span>✔</span> Atendimento rápido e emergencial</li>
-          <li><span>✔</span> Redução de custos em TI</li>
-          <li><span>✔</span> Segurança e Proteção de Dados</li>
-          <li><span>✔</span> Suporte Remoto e Presencial</li>
-        </ul>
-      </section>
-    </section>
-
-    <!-- Barra de expertise de sistemas Linx -->
-    <section class="sistemas-linx">
-      <p>Sistemas Linx & Verticais de Expertise</p>
-      <div class="sistemas-grid">
-        <span>Linx Degust</span>
-        <span>Linx Microvix</span>
-        <span>Linx ERP</span>
-        <span>Linx POS / Big</span>
-        <span>Parametrizadores Fiscais</span>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Consultoria • Implantação • Treinamento</div>
+          <h1>Tecnologia que transforma <em>gestão em resultado.</em></h1>
+          <p class="hero-copy">Ajudamos empresas a aproveitar melhor seus sistemas, organizar processos e capacitar equipes. Soluções práticas em ERP, gestão empresarial e tecnologia.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Solicitar uma conversa <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#servicos">Conhecer soluções</a>
+          </div>
+          <p class="hero-note">Atendimento remoto e projetos sob demanda para empresas.</p>
+        </div>
+        <div class="visual-card" aria-label="Áreas de atuação da InteligenciaTech">
+          <div class="visual-label">Tecnologia aplicada ao negócio</div>
+          <div class="visual-title">Mais controle. Processos melhores. Equipes preparadas.</div>
+          <div class="visual-list">
+            <div class="visual-item"><span class="check">✓</span><span>Implantação e evolução de ERP</span></div>
+            <div class="visual-item"><span class="check">✓</span><span>Estoque, inventário e cadastros</span></div>
+            <div class="visual-item"><span class="check">✓</span><span>Treinamento e suporte a usuários</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="servicos" id="servicos">
-      <h2>Nossos Serviços</h2>
-      <div class="grid">
-        
-        <!-- Bloco 1: Suporte Técnico -->
-        <article class="box">
-          <h3>🖥️ Suporte Técnico em TI</h3>
-          <ul>
-            <li>Suporte remoto e presencial</li>
-            <li>Atendimento emergencial focado em PDV</li>
-            <li>Contrato mensal de suporte corporativo</li>
-            <li>Help Desk estruturado para empresas</li>
-          </ul>
-        </article>
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Nossas soluções</div>
+          <h2>Tecnologia alinhada à rotina da sua empresa.</h2>
+          <p>Atuação prática para melhorar a utilização dos sistemas e a eficiência dos processos empresariais.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▦</div>
+            <h3>Consultoria e implantação de ERP</h3>
+            <p>Apoio na implantação, configuração funcional, homologação e melhoria da utilização de sistemas de gestão.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">↗</div>
+            <h3>Linx Microvix e TOTVS</h3>
+            <p>Orientação operacional, treinamento e apoio aos processos de varejo e gestão empresarial, conforme o ambiente do cliente.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▤</div>
+            <h3>Estoque e inventário</h3>
+            <p>Organização de cadastros, apoio a inventários, conferência de informações e melhoria dos controles de estoque.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3>Treinamento de equipes</h3>
+            <p>Capacitação de usuários em sistemas e processos, com orientação objetiva e foco na rotina de trabalho.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▣</div>
+            <h3>Microsoft 365 e produtividade</h3>
+            <p>Orientação no uso de ferramentas Microsoft e organização de rotinas digitais para equipes e pequenos negócios.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>Suporte e orientação tecnológica</h3>
+            <p>Atendimento remoto, diagnóstico inicial e direcionamento para resolver dificuldades relacionadas à tecnologia empresarial.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <!-- Bloco 2: Linx e ERP -->
-        <article class="box">
-          <h3>🏢 ERP & Consultoria Linx</h3>
-          <ul>
-            <li>Implantação e virada de sistemas</li>
-            <li>Configuração e parametrização fiscal</li>
-            <li>Treinamento completo de usuários</li>
-            <li>Suporte especializado e sustentação</li>
-            <li>Integração entre sistemas e APIs</li>
-          </ul>
-        </article>
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-panel">
+          <div class="eyebrow">InteligenciaTech</div>
+          <div class="big">Tecnologia com propósito.</div>
+          <p>Entendimento do negócio, comunicação clara e soluções aplicáveis à realidade de cada operação.</p>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Quem está à frente</div>
+          <h2>Experiência em tecnologia conectada à operação.</h2>
+          <p>Sou Valmir Junior, Consultor de Tecnologia. Atuo com implantação e utilização de sistemas de gestão, treinamento de equipes e melhoria de processos empresariais.</p>
+          <p>Minha abordagem combina conhecimento técnico e visão operacional para ajudar empresas a utilizar melhor a tecnologia no dia a dia.</p>
+          <div class="chips">
+            <span class="chip">Implantação de sistemas</span>
+            <span class="chip">ERP e varejo</span>
+            <span class="chip">Treinamento</span>
+            <span class="chip">Gestão de estoque</span>
+            <span class="chip">Processos</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- Bloco 3: Redes e Infraestrutura -->
-        <article class="box">
-          <h3>🌐 Redes & Infraestrutura</h3>
-          <ul>
-            <li>Configuração de redes Wi-Fi e cabeadas</li>
-            <li>Compartilhamento seguro de arquivos e impressoras</li>
-            <li>Organização e cabeamento estruturado de TI</li>
-            <li>Diagnóstico preciso de problemas de rede</li>
-          </ul>
-        </article>
+    <section id="metodo" class="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Como trabalhamos</div>
+          <h2>Um processo simples, transparente e objetivo.</h2>
+          <p>Cada atendimento começa pelo entendimento da necessidade e segue com escopo e próximos passos alinhados.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">ETAPA 01</div>
+            <h3>Entendimento</h3>
+            <p>Conversamos sobre o cenário, os objetivos e as dificuldades da sua empresa.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">ETAPA 02</div>
+            <h3>Proposta</h3>
+            <p>Definimos entregáveis, prazo, formato de atendimento e investimento.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">ETAPA 03</div>
+            <h3>Execução</h3>
+            <p>Realizamos o trabalho combinado e orientamos a equipe sobre os próximos passos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <!-- Bloco 4: Cloud & Workspace -->
-        <article class="box">
-          <h3>☁️ Cloud & Microsoft 365</h3>
-          <ul>
-            <li>Configuração do Microsoft 365 / Google Workspace</li>
-            <li>Migração profissional de e-mails corporativos</li>
-            <li>Estruturação de OneDrive e Google Drive</li>
-            <li>Compartilhamento seguro de arquivos em nuvem</li>
-          </ul>
-        </article>
-
-        <!-- Bloco 5: Segurança -->
-        <article class="box">
-          <h3>🔒 Segurança da Informação</h3>
-          <ul>
-            <li>Remoção de malwares e vírus</li>
-            <li>Proteção activa contra Ransomware</li>
-            <li>Instalação e gestão de antivírus corporativo</li>
-            <li>Rotinas de backup local e em nuvem automáticas</li>
-            <li>Definição de políticas de segurança interna</li>
-          </ul>
-        </article>
-
-        <!-- Bloco 6: Formatação -->
-        <article class="box">
-          <h3>💻 Formatação & Setup</h3>
-          <ul>
-            <li>Instalação e configuração do Windows 11</li>
-            <li>Instalação de drivers e softwares essenciais</li>
-            <li>Configuração de impressoras térmicas/fiscais</li>
-            <li>Backup preventivo e migração de dados segura</li>
-          </ul>
-        </article>
-
-        <!-- Bloco 7: Consultoria Estratégica -->
-        <article class="box">
-          <h3>📊 Consultoria & Ativos</h3>
-          <ul>
-            <li>Diagnóstico completo de infraestrutura</li>
-            <li>Inventário rigoroso de equipamentos</li>
-            <li>Gestão de ativos e documentação de ambientes</li>
-            <li>Planejamento tecnológico para redução de custos</li>
-          </ul>
-        </article>
-
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Vamos conversar sobre o desafio da sua empresa?</h2>
+          <p>Conte o que você precisa melhorar. Vamos avaliar juntos o melhor caminho.</p>
+        </div>
+        <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>✉ <a href="mailto:contato@inteligenciatech.com.br">contato@inteligenciatech.com.br</a></p>
-    <p>© 2026 InteligenciaTech • Todos os direitos reservados.</p>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">IT</span><span>Inteligencia<span>Tech</span></span></a>
+      <div>© <span id="year"></span> InteligenciaTech. Todos os direitos reservados.</div>
+      <div class="footer-links">
+        <a href="#servicos">Soluções</a>
+        <a href="#sobre">Sobre</a>
+        <a class="whatsapp-link" href="#" target="_blank" rel="noopener">Contato</a>
+      </div>
+    </div>
   </footer>
 
+  <script>
+    // Substitua pelo WhatsApp comercial: código do país + DDD + número, somente dígitos.
+    const WHATSAPP_NUMBER = "5511999999999";
+    const WHATSAPP_MESSAGE = "Olá! Gostaria de conhecer os serviços da InteligenciaTech.";
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+    document.querySelectorAll(".whatsapp-link").forEach(link => link.href = whatsappUrl);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
