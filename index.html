@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -10,6 +11,88 @@
   <meta property="og:description" content="Consultoria, implantação de sistemas e treinamento para empresas.">
   <meta property="og:type" content="website">
   <title>InteligenciaTech | Consultoria e Soluções em Tecnologia</title>
+  <!-- Google Analytics 4: carregado somente após consentimento -->
+  <script>
+    (function () {
+      const GA_ID = 'G-0VSENNE1HB';
+      const CONSENT_KEY = 'inteligenciatech_analytics_consent';
+      let active = false;
+      let preference = null;
+      try { preference = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+
+  function startAnalytics() {
+    if (active) return;
+    active = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+  }
+
+  if (preference === 'accepted') startAnalytics();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const banner = document.getElementById('analytics-consent');
+    const settings = document.getElementById('analytics-settings');
+    banner.hidden = preference === 'accepted' || preference === 'rejected';
+    settings.addEventListener('click', function () {
+      banner.hidden = false;
+      document.getElementById('analytics-reject').focus();
+    });
+    function choose(value) {
+      preference = value;
+      try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+      banner.hidden = true;
+      settings.focus();
+      if (value === 'accepted') {
+        startAnalytics();
+      } else if (active) {
+        window['ga-disable-' + GA_ID] = true;
+        active = false;
+        // Remove cookies GA deste domínio e recarrega sem a tag.
+        document.cookie.split(';').forEach(function (part) {
+          const name = part.trim().split('=')[0];
+          if (name === '_ga' || name.indexOf('_ga_') === 0) {
+            const expired = name + '=; Max-Age=0; Path=/';
+            document.cookie = expired;
+            document.cookie = expired + '; Domain=' + location.hostname;
+            document.cookie = expired + '; Domain=inteligenciatech.com.br';
+          }
+        });
+        location.reload();
+      }
+    }
+    document.getElementById('analytics-accept').addEventListener('click', function () { choose('accepted'); });
+    document.getElementById('analytics-reject').addEventListener('click', function () { choose('rejected'); });
+
+    document.addEventListener('click', function (event) {
+      if (!active || typeof window.gtag !== 'function') return;
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      let name = '';
+      if (link.classList.contains('whatsapp-link')) name = 'click_whatsapp';
+      else if (href.startsWith('mailto:')) name = 'click_email';
+      else if (href.startsWith('tel:')) name = 'click_phone';
+      else if (href.includes('linkedin.com/')) name = 'click_linkedin';
+      if (!name) return;
+      const region = link.closest('header, section, footer');
+      window.gtag('event', name, {
+        contact_channel: name.replace('click_', ''),
+        link_location: region ? (region.id || region.tagName.toLowerCase()) : 'page'
+      });
+    });
+  });
+})();
+
+  </script>
   <style>
     :root {
       --bg: #071426;
@@ -140,6 +223,24 @@
       .cta-inner { align-items: flex-start; flex-direction: column; }
       .about-panel { padding: 25px; }
     }
+    /* Preferências de cookies: segue as cores do site. */
+    .analytics-consent[hidden] { display: none; }
+    .analytics-consent {
+      position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 50;
+      max-width: 760px; margin: auto; padding: 20px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: #102640; box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+    .analytics-consent h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .analytics-consent p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .analytics-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .analytics-settings { background: transparent; color: var(--muted); font: inherit; padding: 0; border: 0; text-align: left; cursor: pointer; text-decoration: underline; }
+    .analytics-settings:hover { color: var(--cyan); }
+    .analytics-settings:focus-visible, .analytics-consent button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    @media (max-width: 620px) {
+      .analytics-consent { bottom: 10px; left: 10px; right: 10px; padding: 15px; }
+      .analytics-actions > button { flex: 1 1 140px; }
+    }
   </style>
 </head>
 <body>
@@ -189,107 +290,108 @@
       </div>
     </section>
 
-    <section class="services" id="servicos">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Nossas soluções</div>
-          <h2>Tecnologia alinhada à rotina da sua empresa.</h2>
-          <p>Atuação prática para melhorar a utilização dos sistemas e a eficiência dos processos empresariais.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">▦</div>
-            <h3>Consultoria e implantação de ERP</h3>
-            <p>Apoio na implantação, configuração funcional, homologação e melhoria da utilização de sistemas de gestão.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">↗</div>
-            <h3>Linx Microvix e TOTVS</h3>
-            <p>Orientação operacional, treinamento e apoio aos processos de varejo e gestão empresarial, conforme o ambiente do cliente.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">▤</div>
-            <h3>Estoque e inventário</h3>
-            <p>Organização de cadastros, apoio a inventários, conferência de informações e melhoria dos controles de estoque.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">◎</div>
-            <h3>Treinamento de equipes</h3>
-            <p>Capacitação de usuários em sistemas e processos, com orientação objetiva e foco na rotina de trabalho.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">▣</div>
-            <h3>Microsoft 365 e produtividade</h3>
-            <p>Orientação no uso de ferramentas Microsoft e organização de rotinas digitais para equipes e pequenos negócios.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⌘</div>
-            <h3>Suporte e orientação tecnológica</h3>
-            <p>Atendimento remoto, diagnóstico inicial e direcionamento para resolver dificuldades relacionadas à tecnologia empresarial.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Nossas soluções</div>
+      <h2>Tecnologia alinhada à rotina da sua empresa.</h2>
+      <p>Atuação prática para melhorar a utilização dos sistemas e a eficiência dos processos empresariais.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">▦</div>
+        <h3>Consultoria e implantação de ERP</h3>
+        <p>Apoio na implantação, configuração funcional, homologação e melhoria da utilização de sistemas de gestão.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">↗</div>
+        <h3>Linx Microvix e TOTVS</h3>
+        <p>Orientação operacional, treinamento e apoio aos processos de varejo e gestão empresarial, conforme o ambiente do cliente.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">▤</div>
+        <h3>Estoque e inventário</h3>
+        <p>Organização de cadastros, apoio a inventários, conferência de informações e melhoria dos controles de estoque.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">◎</div>
+        <h3>Treinamento de equipes</h3>
+        <p>Capacitação de usuários em sistemas e processos, com orientação objetiva e foco na rotina de trabalho.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">▣</div>
+        <h3>Microsoft 365 e produtividade</h3>
+        <p>Orientação no uso de ferramentas Microsoft e organização de rotinas digitais para equipes e pequenos negócios.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">⌘</div>
+        <h3>Suporte e orientação tecnológica</h3>
+        <p>Atendimento remoto, diagnóstico inicial e direcionamento para resolver dificuldades relacionadas à tecnologia empresarial.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section id="sobre">
-      <div class="container about-grid">
-        <div class="about-panel">
-          <div class="eyebrow">InteligenciaTech</div>
-          <div class="big">Tecnologia com propósito.</div>
-          <p>Entendimento do negócio, comunicação clara e soluções aplicáveis à realidade de cada operação.</p>
-        </div>
-        <div class="about-copy">
-          <div class="eyebrow">Quem está à frente</div>
-          <h2>Experiência em tecnologia conectada à operação.</h2>
-          <p>Sou Valmir Junior, Consultor de Tecnologia. Atuo com implantação e utilização de sistemas de gestão, treinamento de equipes e melhoria de processos empresariais.</p>
-          <p>Minha abordagem combina conhecimento técnico e visão operacional para ajudar empresas a utilizar melhor a tecnologia no dia a dia.</p>
-          <div class="chips">
-            <span class="chip">Implantação de sistemas</span>
-            <span class="chip">ERP e varejo</span>
-            <span class="chip">Treinamento</span>
-            <span class="chip">Gestão de estoque</span>
-            <span class="chip">Processos</span>
-          </div>
-        </div>
+<section id="sobre">
+  <div class="container about-grid">
+    <div class="about-panel">
+      <div class="eyebrow">InteligenciaTech</div>
+      <div class="big">Tecnologia com propósito.</div>
+      <p>Entendimento do negócio, comunicação clara e soluções aplicáveis à realidade de cada operação.</p>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">Quem está à frente</div>
+      <h2>Experiência em tecnologia conectada à operação.</h2>
+      <p>Sou Valmir Junior, Consultor de Tecnologia. Atuo com implantação e utilização de sistemas de gestão, treinamento de equipes e melhoria de processos empresariais.</p>
+      <p>Minha abordagem combina conhecimento técnico e visão operacional para ajudar empresas a utilizar melhor a tecnologia no dia a dia.</p>
+      <div class="chips">
+        <span class="chip">Implantação de sistemas</span>
+        <span class="chip">ERP e varejo</span>
+        <span class="chip">Treinamento</span>
+        <span class="chip">Gestão de estoque</span>
+        <span class="chip">Processos</span>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="metodo" class="services">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Como trabalhamos</div>
-          <h2>Um processo simples, transparente e objetivo.</h2>
-          <p>Cada atendimento começa pelo entendimento da necessidade e segue com escopo e próximos passos alinhados.</p>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <div class="step-number">ETAPA 01</div>
-            <h3>Entendimento</h3>
-            <p>Conversamos sobre o cenário, os objetivos e as dificuldades da sua empresa.</p>
-          </article>
-          <article class="step">
-            <div class="step-number">ETAPA 02</div>
-            <h3>Proposta</h3>
-            <p>Definimos entregáveis, prazo, formato de atendimento e investimento.</p>
-          </article>
-          <article class="step">
-            <div class="step-number">ETAPA 03</div>
-            <h3>Execução</h3>
-            <p>Realizamos o trabalho combinado e orientamos a equipe sobre os próximos passos.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section id="metodo" class="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Como trabalhamos</div>
+      <h2>Um processo simples, transparente e objetivo.</h2>
+      <p>Cada atendimento começa pelo entendimento da necessidade e segue com escopo e próximos passos alinhados.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-number">ETAPA 01</div>
+        <h3>Entendimento</h3>
+        <p>Conversamos sobre o cenário, os objetivos e as dificuldades da sua empresa.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">ETAPA 02</div>
+        <h3>Proposta</h3>
+        <p>Definimos entregáveis, prazo, formato de atendimento e investimento.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">ETAPA 03</div>
+        <h3>Execução</h3>
+        <p>Realizamos o trabalho combinado e orientamos a equipe sobre os próximos passos.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="cta">
-      <div class="container cta-inner">
-        <div>
-          <h2>Vamos conversar sobre o desafio da sua empresa?</h2>
-          <p>Conte o que você precisa melhorar. Vamos avaliar juntos o melhor caminho.</p>
-        </div>
-        <a class="btn btn-primary whatsapp-link" href="https://wa.me/5511951520236" target="_blank" rel="noopener">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>Vamos conversar sobre o desafio da sua empresa?</h2>
+      <p>Conte o que você precisa melhorar. Vamos avaliar juntos o melhor caminho.</p>
+    </div>
+    <a class="btn btn-primary whatsapp-link" href="https://wa.me/5511951520236" target="_blank" rel="noopener">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
   </main>
 
   <footer>
@@ -303,9 +405,19 @@
         <a href="tel:+5511951520236">Telefone</a>
         <a href="mailto:inteligenciainformatica4@gmail.com">inteligenciainformatica4@gmail.com</a>
         <a href="https://www.linkedin.com/in/valmir-junior-13315855" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="analytics-settings" id="analytics-settings">Preferências de cookies</button>
       </div>
     </div>
   </footer>
+
+  <aside class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+    <h2 id="analytics-consent-title">Preferências de cookies</h2>
+    <p>Com sua autorização, usamos Google Analytics para medir visitas e interações com o site. Você pode recusar os cookies de análise e continuar navegando normalmente, ou alterar sua escolha pelo rodapé.</p>
+    <div class="analytics-actions">
+      <button class="btn btn-outline" type="button" id="analytics-reject">Recusar análise</button>
+      <button class="btn btn-primary" type="button" id="analytics-accept">Aceitar análise</button>
+    </div>
+  </aside>
 
   <script>
     // WhatsApp comercial: código do país + DDD + número, somente dígitos.
@@ -315,5 +427,6 @@
     document.querySelectorAll(".whatsapp-link").forEach(link => link.href = whatsappUrl);
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+
 </body>
 </html>
